@@ -1,73 +1,69 @@
-# React + TypeScript + Vite
+# Gerenciador de Vagas de Emprego.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+```bash
 
-Currently, two official plugins are available:
+# 1. Instalar dependências
+npm install
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 2. Executar em desenvolvimento
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+App rodando em: **http://localhost:5173**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🔐 Autenticação
+
+### Fluxo de Login
+1. Usuário faz login com email e senha
+2. Backend valida credenciais e retorna JWT
+3. Token armazenado no localStorage
+4. Requisições incluem token no header `Authorization: Bearer {token}`
+5. Rotas protegidas verificam validade do token
+
+### Roles de Acesso
+- **ADMIN** - Acesso total ao sistema, pode criar/editar/deletar usuários e dados sensíveis
+- **USER** - Acesso a vagas e visualização de dados, restrições em operações sensíveis
+
+---
+
+## 📚 API Endpoints
+
+### Autenticação
+```http
+POST   /auth/login           # Login
+POST   /auth/register        # Registro de novo usuário
 ```
+
+### Vagas
+```http
+GET    /vagas            # Listar vagas
+GET    /vagas/:id        # Obter vaga por ID
+POST   /vagas           # Criar vaga (ADMIN)
+PUT    /vagas/:id        # Atualizar vaga (ADMIN)
+DELETE /vagas/:id        # Deletar vaga(ADMIN)
+```
+
+## 🎨 Recursos Visuais
+
+### Interface Premium
+- ✨ Design moderno e responsivo
+- 🎯 Sidebar intuitiva com navegação
+- 👤 Profile do usuário com dropdown menu
+- 🔔 Notificações e feedbacks visuais
+- 📱 Totalmente mobile-friendly
+
+### Componentes Principais
+- **MainLayout** - Layout base com sidebar e header
+- **VagasList** - Gerenciamento das Vagas
+
+---
+<img width="1366" height="768" alt="Captura de tela de 2026-02-18 15-44-29" src="https://github.com/user-attachments/assets/a63dec79-74ae-4de8-bf58-30f9eb001098" />
+
+<img width="1366" height="768" alt="Captura de tela de 2026-02-18 15-45-34" src="https://github.com/user-attachments/assets/1e539f8b-a390-48d9-ac0f-12a243076e38" />
+
+<img width="1366" height="768" alt="Captura de tela de 2026-02-18 15-46-48" src="https://github.com/user-attachments/assets/d9dd58aa-280a-4078-afb7-1f56fa7820c1" />
+
+
+
